@@ -1,0 +1,5 @@
+server {
+    listen 80;
+    server_name localhost;
+    return 200 "Bonjour, frends!\nYou are in a time loop!\n\n";
+}

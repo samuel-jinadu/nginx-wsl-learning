@@ -1,0 +1,18 @@
+server {
+    listen 80;
+    server_name php.demo;
+    root /var/www/php-demo;
+
+    index index.php;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass unix:/var/run/php/php-fpm.sock;
+        fastcgi_param REQUEST_METHOD $request_method;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include /etc/nginx/fastcgi_params;
+    }
+}

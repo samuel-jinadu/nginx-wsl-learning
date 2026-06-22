@@ -1,0 +1,5 @@
+server {
+    listen 80;
+    server_name virtualhost;
+    return 200 "This is how virtual hosts work!";
+}

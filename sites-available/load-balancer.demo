@@ -1,0 +1,8 @@
+server {
+    listen 80;
+    server_name load-balancer.demo;
+
+    location / {
+        proxy_pass http://backend_servers;
+    }
+}
